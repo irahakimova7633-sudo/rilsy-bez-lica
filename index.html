@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рилсы без лица</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, поддерживающий гайд для новичка: как подруга-мастер, которая уже прошла этот путь
+   IDEA: книжечка в формате телефона: листаешь по одной странице, как сторис
+   PICTURE: обложка с пятью наклонёнными телефонами-сценариями; в сценариях свой значок формата
+   COLOUR and TYPE: томатный #ff5a36 на обложке и в акцентах, персиковые плашки, белый лист; ночью тёмно-коричневый; Unbounded + Manrope
+   LAYOUT: одна колонка до 620px, прогресс сверху, кнопки «назад/дальше» снизу */
+:root{color-scheme:light dark;
+--bg:light-dark(#efe5d6,#140d09);--page:light-dark(#fbf6ee,#1f1510);--ink:light-dark(#3a2316,#f3e6d6);--mute:light-dark(#6f5848,#bfa98f);
+--hot:light-dark(#a9602c,#d99257);--soft:light-dark(#f2e6d4,#2b1d15);--line:light-dark(#e2d0b8,#46332a);--phone:light-dark(#2a170d,#0b0604);--scr:light-dark(#f6ecdd,#2b1d15);
+--choc:light-dark(#3b2215,#2a170d);--cream:#f6ead8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(34px,8vw,50px)}h2{font-size:clamp(28px,6.4vw,38px)}h3{font-size:20px;margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
+p{margin:0 0 12px}
+.shell{max-width:620px;margin:0 auto;padding:16px 16px 110px}
+.bar{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 0 10px}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--hot);transition:width .35s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.page{background:var(--page);border-radius:6px;padding:clamp(24px,6vw,44px);box-shadow:0 1px 0 var(--line),0 24px 44px -32px rgba(60,30,10,.5);animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.cover{background:var(--choc);color:var(--cream);position:relative}
+.cover::before{content:"Гайд · выпуск 1";display:block;font:italic 500 16px "Playfair Display",Georgia,serif;color:#d9a06a;border-bottom:1px solid rgba(246,234,216,.3);padding-bottom:10px;margin-bottom:22px}
+.cover h1{font-size:clamp(36px,9vw,54px)}
+.cover .sub{font:italic 500 19px/1.45 "Playfair Display",Georgia,serif;margin-top:8px;color:#ead7bf}
+.cover .for{border-top:1px solid rgba(246,234,216,.3);padding-top:14px;font-size:15px;margin-top:22px;color:#ead7bf}
+.cover .ph div{background:#f2e4cf}
+.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:26px 0 6px}
+.ph{background:var(--phone);border-radius:16px;padding:5px;aspect-ratio:9/16;transform:rotate(var(--r))}
+.ph div{background:var(--scr);border-radius:12px;height:100%;display:flex;align-items:center;padding:4px}
+.ph svg,.ico svg{width:100%}
+.ico{width:64px;height:64px;background:var(--soft);border-radius:18px;padding:8px;margin-bottom:14px}
+.kick{font:italic 500 17px "Playfair Display",Georgia,serif;color:var(--hot);margin-bottom:8px}
+.big{font:italic 600 23px/1.35 "Playfair Display",Georgia,serif;border-left:3px solid var(--hot);padding-left:16px;margin:20px 0}
+ol.st,ul.st{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.st li,ul.st li{position:relative;padding:10px 0 10px 44px;border-bottom:1px dashed var(--line)}
+ol.st li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:4px;width:32px;color:var(--hot);font:italic 700 26px "Playfair Display",Georgia,serif}
+ul.st li::before{content:"";position:absolute;left:10px;top:21px;width:14px;height:1.5px;background:var(--hot)}
+.tl{display:grid;gap:8px;margin:0}
+.tl div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.tl b{white-space:nowrap;color:var(--hot)}
+.hook{font:italic 600 22px/1.35 "Playfair Display",Georgia,serif;border-top:2px solid var(--hot);border-bottom:2px solid var(--hot);padding:16px 4px;text-align:center}
+.hook u{text-decoration:none;background:var(--soft);padding:0 6px;border-radius:6px}
+.cap{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:16px}
+.ex{border-left:4px solid var(--hot);padding:4px 0 4px 14px;margin:8px 0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.chip{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.done{display:flex;gap:12px;align-items:center;margin-top:22px;background:var(--soft);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:600}
+.done input{width:24px;height:24px;accent-color:var(--hot);flex:none}
+.cp{font:600 14px Manrope,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;margin-top:8px}
+.week{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.week div{background:var(--soft);border-radius:14px;padding:14px}
+.week b{display:block;margin-bottom:6px}
+.tally{display:flex;gap:6px;margin:6px 0 16px}.tally i{flex:1;height:10px;border-radius:9px;background:var(--line)}.tally i.on{background:var(--hot)}
+.cta{display:block;text-align:center;background:var(--choc);color:var(--cream);font:italic 600 20px "Playfair Display",Georgia,serif;padding:16px;border-radius:4px;margin-top:18px;text-decoration:none}
+.blank{background:var(--soft);border-bottom:2px solid var(--hot);padding:0 6px;border-radius:4px;font-weight:700;white-space:nowrap}
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:24px 16px 16px;z-index:5}
+.nav .in{max-width:620px;margin:0 auto;display:flex;gap:10px}
+.nav button{flex:1;font:700 16px Manrope,sans-serif;min-height:52px;border-radius:16px;border:0;cursor:pointer}
+.prev{background:var(--page);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.next{background:var(--choc);color:var(--cream);flex:2!important}
+.nav button{border-radius:4px!important}.chip,.cp{border-radius:4px!important}.tl div,.cap,.week div,.done,.toc button{border-radius:4px!important}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,.done:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+.toc{display:grid;gap:8px;margin-top:10px}
+.toc button{text-align:left;font:600 16px Manrope,sans-serif;min-height:48px;padding:10px 14px;border-radius:14px;border:0;background:var(--soft);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.toc button span{color:var(--hot)}
+@media(max-width:420px){.week{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.page{animation:none}.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="bar"><div class="prog"><i id="pr"></i></div><div class="meta"><span id="pn"></span><span id="pt"></span></div></div>
+  <main id="pg" aria-live="polite"></main>
+</div>
+<nav class="nav"><div class="in"><button class="prev" id="bp">← Назад</button><button class="next" id="bn">Дальше →</button></div></nav>
+
+<script>
+{
+const ICON={
+ hands:'<rect x="10" y="66" width="80" height="10" rx="3" fill="var(--line)"/><path d="M26 62c0-16 7-24 13-24s6 9 4 15l9-17c3-6 11-3 8 3l-7 22" fill="none" stroke="var(--hot)" stroke-width="6" stroke-linecap="round"/><circle cx="74" cy="52" r="9" fill="var(--hot)" opacity=".35"/>',
+ steps:'<g fill="var(--hot)"><circle cx="20" cy="28" r="8"/><circle cx="20" cy="50" r="8" opacity=".7"/><circle cx="20" cy="72" r="8" opacity=".45"/></g><g fill="var(--line)"><rect x="36" y="24" width="50" height="9" rx="4"/><rect x="36" y="46" width="40" height="9" rx="4"/><rect x="36" y="68" width="46" height="9" rx="4"/></g>',
+ split:'<rect x="8" y="18" width="40" height="64" rx="7" fill="var(--line)"/><rect x="52" y="18" width="40" height="64" rx="7" fill="var(--hot)"/><path d="M38 50h24m-7-7 7 7-7 7" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ text:'<rect x="12" y="22" width="76" height="12" rx="4" fill="var(--ink)"/><g fill="var(--hot)"><rect x="12" y="44" width="62" height="8" rx="4"/><rect x="12" y="58" width="70" height="8" rx="4" opacity=".7"/><rect x="12" y="72" width="52" height="8" rx="4" opacity=".45"/></g>',
+ voice:'<g fill="var(--hot)">'+[10,24,38,20,44,28,16,32,22,12].map((h,i)=>`<rect x="${10+i*8.4}" y="${50-h/2}" width="5.5" height="${h}" rx="2.7"/>`).join('')+'</g>'
+};
+const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ICON[k]}</svg>`;
+const NICHES=['Бьюти','Психолог, коуч','Рукоделие, творчество','Другое'];
+const S=[
+ {k:'Руки в работе',ic:'hands',why:'Крупный план рук показывает мастерство лучше любых слов, а лицо в кадре не нужно. Такие видео досматривают: за чужой работой приятно наблюдать.',
+  how:['Поставь телефон над рабочим местом или сбоку, чтобы в кадр попадали руки и материал.','Сними 4–6 кадров по 2–3 секунды: начало, 2–3 этапа, результат.','Последний кадр — готовая работа крупным планом, 3 секунды без движения.'],
+  tl:[['0–3 сек','Хук текстом поверх первого кадра'],['3–20 сек','Этапы работы, быстрые склейки под музыку'],['20–25 сек','Результат крупно и призыв написать тебе']],
+  hook:'Как я делаю ___ за ___ минут',cap:'Показываю процесс от начала до конца. Сохрани, чтобы не потерять. Хочешь так же? Напиши «ЗАПИСЬ» в директ, пришлю свободные окошки.',
+  ex:['Руки наносят покрытие слой за слоем. Хук: «Маникюр, который держится 4 недели: показываю, откуда это берётся».','Руки раскладывают карточки или пишут в блокноте. Хук: «Упражнение, которое я даю клиентам, когда накрывает тревога».','Спицы, петли, готовое изделие. Хук: «Из этого клубка за 3 вечера получается вот что».','Сними самый «залипательный» момент своей работы: то, что клиент обычно не видит.']},
+ {k:'Процесс по шагам',ic:'steps',why:'Неизвестность пугает клиента так же, как тебя пугает камера. Когда человек видит, как всё устроено, записаться ему намного проще.',
+  how:['Раздели работу с клиентом на 3–5 шагов.','На каждый шаг сними по кадру: место, инструменты, экран, упаковку.','На каждый кадр добавь номер шага и 3–5 слов.'],
+  tl:[['0–3 сек','«Как проходит ___: 4 шага»'],['3–22 сек','Шаг 1 → 2 → 3 → 4, по кадру на каждый'],['22–28 сек','«Записаться — в директ»']],
+  hook:'Как проходит ___ у меня: 4 шага',cap:'Многие боятся записываться, потому что не знают, что их ждёт. Вот как это устроено у меня. Остались вопросы? Пиши в директ, отвечу лично.',
+  ex:['Кадры: запись в мессенджере, стерилизация инструментов, процедура, итоговое фото. Хук: «Что происходит от записи до готового маникюра».','Кадры: кресло в кабинете, чашка чая, блокнот, ноутбук для онлайн-встречи. Хук: «Как проходит первая консультация и почему это не страшно».','Кадры: эскиз, подбор материалов, работа, упаковка заказа. Хук: «Путь заказа: от идеи до посылки».','Опиши путь клиента от первого сообщения до результата и сними по кадру на каждый шаг.']},
+ {k:'До и после',ic:'split',why:'Самый наглядный формат: человек видит результат и примеряет его на себя. Достаточно показать деталь крупно, лицо не нужно.',
+  how:['Сними «до» и «после» с одного ракурса и при одинаковом свете.','Склей их резким переходом под бит или шторкой.','Фото клиентов публикуй только с их согласия и без узнаваемых деталей.'],
+  tl:[['0–3 сек','«До» и вопрос: «Узнаёшь себя?»'],['3–5 сек','Переход на «после»'],['5–15 сек','2–3 строки, что именно сделано']],
+  hook:'Было → стало за ___',cap:'Одна процедура и вот разница. Расскажу, подойдёт ли это тебе: напиши «ХОЧУ ТАК ЖЕ» в директ.',
+  ex:['Брови или ногти крупным планом до и после. Хук: «Одна процедура, никакого перманента».','Без фото людей: текстом «Что клиенты говорят на первой встрече» → «что говорят через 2 месяца». Только обобщённые фразы, без чужих историй.','Моток пряжи → готовый свитер, кусок глины → чашка. Хук: «Было 200 граммов шерсти, стало вот это».','Что меняется после твоей работы? Покажи это двумя кадрами: «было» и «стало».']},
+ {k:'Текст на экране',ic:'text',why:'Самый быстрый формат: спокойный фон и 3–5 строк, которые экономят клиенту время или деньги. Такие рилсы сохраняют и пересылают подругам.',
+  how:['Сними 5–10 секунд спокойного фона: рабочее место, вид из окна, руки с чашкой кофе.','Напиши список: ошибки, мифы, признаки или советы.','В CapCut выведи строки по одной, каждую держи 2 секунды.'],
+  tl:[['0–3 сек','Заголовок-обещание крупно'],['3–18 сек','Пункты по одному'],['18–22 сек','«Сохрани и напиши мне»']],
+  hook:'3 ошибки, из-за которых ___',cap:'Сохрани, чтобы не забыть. Если узнал(а) себя хотя бы в одном пункте, пиши в директ, разберём твою ситуацию.',
+  ex:['«3 ошибки, из-за которых маникюр отслаивается через неделю».','«5 признаков выгорания, которые легко принять за лень».','«Почему ручная работа стоит дороже: 4 причины, о которых не думают».','Какие 3 ошибки чаще всего делают твои клиенты, пока не пришли к тебе?']},
+ {k:'Голос за кадром',ic:'voice',why:'Голос вызывает доверие почти как лицо, а показываться не нужно. Ответ на частый вопрос клиента сразу показывает, что ты эксперт.',
+  how:['Возьми вопрос, который клиенты задают чаще всего.','Запиши ответ голосом на 20–30 секунд, говори как с подругой.','Подложи кадры рабочего места, процесса и деталей, включи автосубтитры.'],
+  tl:[['0–3 сек','Вопрос текстом и голосом'],['3–25 сек','Ответ простыми словами'],['25–30 сек','«Остались вопросы — пиши»']],
+  hook:'Меня часто спрашивают: ___?',cap:'Отвечаю на самый частый вопрос. Какой вопрос разобрать следующим? Пиши в комментариях, а записаться можно в директ.',
+  ex:['«Можно ли наращивать ресницы, если свои слабые?» Кадры: инструменты, кисточки, процесс издалека.','«Как понять, что пора к психологу, а не просто “устала”?» Кадры: окно, блокнот, чашка, прогулка.','«Как стирать вязаную вещь, чтобы она не села?» Кадры: таз, полотенце, сушка на сетке.','Запиши 5 вопросов, которые тебе задают в директ, и ответь на первый.']}
+];
+let st={p:0,n:-1,d:[]};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('rilsy-guide')||'{}'))}catch(_){}
+const save=()=>{try{localStorage.setItem('rilsy-guide',JSON.stringify(st))}catch(_){}};
+const esc=s=>s;
+const hookHtml=h=>h.replace(/___/g,'<u>…</u>');
+const nicheChips=()=>`<div class="chips" role="group" aria-label="Твоя ниша">${NICHES.map((n,i)=>`<button class="chip" data-n="${i}" aria-pressed="${st.n===i}">${n}</button>`).join('')}</div>`;
+
+const P=[];
+P.push({t:'Обложка',cover:1,h:()=>`
+ <h1>5 рилсов, которые приводят клиентов, даже если стесняешься камеры</h1>
+ <p class="sub">Готовые сценарии без лица в кадре: снимаешь на телефон, монтируешь за вечер, публикуешь завтра.</p>
+ <div class="phones">${S.map((s,i)=>`<div class="ph" style="--r:${[-4,2,-1,3,-2][i]}deg"><div>${svg(s.ic)}</div></div>`).join('')}</div>
+ <div class="for">Для бьюти-мастеров, психологов и коучей, мастеров ручной работы и всех, кто продаёт свои услуги через соцсети.</div>`});
+P.push({t:'Вступление',h:()=>`
+ <div class="kick">Сначала о главном</div>
+ <h2>Камера пугает не только тебя</h2>
+ <p>Если от мысли «надо снять себя на видео» сжимается живот, ты не одна. Когда участники наших марафонов рассказывают о своих страхах, почти каждый третий называет именно камеру и то, как выглядит в кадре.</p>
+ <p class="big">Хорошая новость: клиенты приходят не за лицом.</p>
+ <p>Они приходят за результатом, за понятным процессом и за ощущением «этот человек знает своё дело». Всё это можно показать, ни разу не появившись в кадре.</p>
+ <p>В гайде 5 форматов рилсов без лица. Для каждого есть сценарий по секундам, текст на экран, подпись к посту и примеры для твоей ниши.</p>
+ <p><b>Выбери один формат и сними его сегодня.</b> Первый рилс не должен быть идеальным. Ему достаточно быть опубликованным.</p>`});
+P.push({t:'Как пользоваться',h:()=>`
+ <div class="kick">Как пользоваться гайдом</div>
+ <h2>Пять шагов до первого рилса</h2>
+ <ol class="st">
+  <li><b>Выбери формат,</b> который проще всего снять в твоей работе прямо сейчас.</li>
+  <li><b>Возьми пример под свою нишу</b> и замени детали на свои: услугу, цифры, материалы.</li>
+  <li><b>Сними 4–6 коротких кадров</b> по 2–3 секунды. Телефон держи вертикально, встань лицом к окну.</li>
+  <li><b>Смонтируй в CapCut:</b> склей кадры, добавь текст из сценария и музыку или свой голос.</li>
+  <li><b>Опубликуй с подписью</b> из гайда и призывом написать тебе. Через неделю попробуй другой формат.</li>
+ </ol>
+ <h3>Чем ты занимаешься?</h3>
+ <p>Выбери нишу, и в каждом сценарии мы покажем пример именно для тебя.</p>
+ ${nicheChips()}`});
+S.forEach((s,i)=>P.push({t:s.k,h:()=>{
+ const n=st.n<0?0:st.n;
+ return `<div class="ico">${svg(s.ic)}</div>
+ <div class="kick">Сценарий ${i+1} из 5</div>
+ <h2>${s.k}</h2>
+ <p>${s.why}</p>
+ <h3>Как снять</h3><ol class="st">${s.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+ <h3>По секундам</h3><div class="tl">${s.tl.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>
+ <h3>Текст на экран</h3><div class="hook">«${hookHtml(s.hook)}»</div>
+ <h3>Пример для твоей ниши</h3>${nicheChips()}<div class="ex">${s.ex[n]}</div>
+ <h3>Подпись к посту</h3><div class="cap" id="cap${i}">${s.cap}</div><button class="cp" data-c="cap${i}">Скопировать подпись</button>
+ <label class="done"><input type="checkbox" data-d="${i}" ${st.d.includes(i)?'checked':''}> Готово, этот рилс снят</label>`}}));
+P.push({t:'План на 2 недели',h:()=>`
+ <div class="kick">Бонус</div>
+ <h2>План на 2 недели</h2>
+ <p>Три рилса в неделю: этого хватит, чтобы алгоритм начал показывать тебя новым людям, а ты привыкла снимать.</p>
+ <div class="week">
+  <div><b>Неделя 1</b>Пн · руки в работе<br>Ср · текст на экране<br>Пт · до и после</div>
+  <div><b>Неделя 2</b>Пн · процесс по шагам<br>Ср · голос за кадром<br>Пт · повтори формат, который набрал больше всего сохранений</div>
+ </div>
+ <h3>Твой прогресс</h3>
+ <div class="tally">${S.map((_,i)=>`<i class="${st.d.includes(i)?'on':''}"></i>`).join('')}</div>
+ <p>${st.d.length?`Снято ${st.d.length} из 5. ${st.d.length===5?'Все форматы попробованы!':'Так держать.'}`:'Пока ни одного, и это нормально. Начни со сценария 4: это 15 минут.'}</p>`});
+P.push({t:'Чек-лист съёмки',h:()=>`
+ <div class="kick">Бонус</div>
+ <h2>Чек-лист: рилс за 15 минут</h2>
+ <ul class="st">
+  <li>Протри камеру телефона. Это самая частая причина мутного видео.</li>
+  <li>Снимай вертикально, в 1080p и 30 кадров в секунду.</li>
+  <li>Встань лицом к окну, верхний свет выключи.</li>
+  <li>Обопри телефон на стопку книг или поставь на штатив, чтобы кадр не дрожал.</li>
+  <li>Каждый кадр 2–3 секунды, движения плавные, без резких поворотов.</li>
+  <li>Для голоса за кадром: тихая комната, телефон в 20 см от лица.</li>
+  <li>В CapCut: «Автосубтитры», крупный шрифт, текст в центре кадра, не у краёв.</li>
+  <li>На обложку ставь результат или крупный текст хука.</li>
+ </ul>`});
+P.push({t:'Что дальше',h:()=>`
+ <div class="kick">Что дальше</div>
+ <h2>Ты уже знаешь, что снимать. Осталось начать и не бросить</h2>
+ <p>Эти 5 форматов — хороший старт. Но чаще всего мешают не идеи, а три вещи: непонятно, как смонтировать быстро и красиво; через неделю пропадает запал; а без обратной связи непонятно, почему рилс не заходит.</p>
+ <p>На марафоне по съёмке рилсов мы проходим это вместе:</p>
+ <ul class="st">
+  <li>каждый день одно короткое задание и разбор, что получилось;</li>
+  <li>снимаем и монтируем на телефоне, без дорогой техники;</li>
+  <li>собираем контент-план под твою нишу и твоих клиентов;</li>
+  <li>а если захочешь выйти в кадр, тренируемся в своём темпе, без давления.</li>
+ </ul>
+ <p style="margin-top:16px">Старт потока: <span class="blank">дата</span><br>Участие: <span class="blank">цена</span></p>
+ <a class="cta" href="#" id="cta">Записаться на марафон</a>
+ <h3>Содержание</h3>
+ <div class="toc">${P.map((p,i)=>`<button data-go="${i}">${p.t}<span>${i+1}</span></button>`).join('')}</div>`});
+
+const pg=document.getElementById('pg');
+function render(){
+ st.p=Math.max(0,Math.min(P.length-1,st.p));
+ const p=P[st.p];
+ pg.innerHTML=`<article class="page ${p.cover?'cover':''}">${p.h()}</article>`;
+ document.getElementById('pr').style.width=((st.p+1)/P.length*100)+'%';
+ document.getElementById('pn').textContent=`Страница ${st.p+1} из ${P.length}`;
+ document.getElementById('pt').textContent=p.t;
+ document.getElementById('bp').disabled=st.p===0;
+ const bn=document.getElementById('bn');bn.disabled=st.p===P.length-1;
+ bn.textContent=st.p===0?'Начать →':'Дальше →';
+ save();
+}
+function go(i){st.p=i;render();window.scrollTo({top:0})}
+document.getElementById('bp').onclick=()=>go(st.p-1);
+document.getElementById('bn').onclick=()=>go(st.p+1);
+document.addEventListener('keydown',e=>{if(e.target.closest('input,button'))return;if(e.key==='ArrowRight')go(st.p+1);if(e.key==='ArrowLeft')go(st.p-1)});
+pg.addEventListener('click',e=>{
+ const c=e.target.closest('.chip');if(c){st.n=+c.dataset.n;render();return}
+ const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ if(e.target.id==='cta'){e.preventDefault();e.target.textContent='Здесь будет ссылка на запись';return}
+ const b=e.target.closest('.cp');if(b){const t=document.getElementById(b.dataset.c).innerText;
+  const done=m=>{b.textContent=m;setTimeout(()=>b.textContent='Скопировать подпись',1600)};
+  try{navigator.clipboard.writeText(t).then(()=>done('Скопировано'),()=>done('Выдели текст вручную'))}catch(_){done('Выдели текст вручную')}}
+});
+pg.addEventListener('change',e=>{const d=e.target.dataset.d;if(d===undefined)return;const i=+d;
+ st.d=e.target.checked?[...new Set([...st.d,i])]:st.d.filter(x=>x!==i);save()});
+render();
+}
+</script>
+</body>
+</html>
