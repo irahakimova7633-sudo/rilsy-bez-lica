@@ -210,9 +210,7 @@ P.push({t:'Что дальше',cls:'final',h:()=>`
   <li>а если захочешь выйти в кадр, тренируемся в своём темпе, без давления.</li>
  </ul>
  <div class="facts"><div><small>Старт потока</small><b>6 декабря</b><small>в это воскресенье</small></div><div><small>Участие</small><b>990 ₽</b><small>за весь марафон</small></div></div>
- <a class="cta" href="${BOT}">Записаться на марафон →</a>
- <h3>Содержание</h3>
- <div class="toc">${P.map((p,i)=>`<button data-go="${i}">${p.t}<span>${i+1}</span></button>`).join('')}</div>`});
+ <a class="cta" href="${BOT}">Записаться на марафон →</a>`});
 
 const pg=document.getElementById('pg');
 function render(){
